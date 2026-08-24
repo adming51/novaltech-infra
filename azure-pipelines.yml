@@ -15,9 +15,17 @@ jobs:
 
   steps:
 
+  # Checkout code from GitHub
   - checkout: self
     displayName: 'Checkout GitHub Repository'
 
+  # Install Terraform on self-hosted agent
+  - task: TerraformInstaller@1
+    displayName: 'Install Terraform'
+    inputs:
+      terraformVersion: 'latest'
+
+  # Terraform Init
   - task: TerraformTaskV4@4
     displayName: 'Terraform Init'
     inputs:
@@ -26,10 +34,11 @@ jobs:
       workingDirectory: '$(terraformWorkingDirectory)'
       backendServiceArm: 'Azure-Terraform-SC'
       backendAzureRmResourceGroupName: 'novaltech-rg'
-      backendAzureRmStorageAccountName: 'novaltechterraformst01'
+      backendAzureRmStorageAccountName: 'novaltterraformst01'
       backendAzureRmContainerName: 'tfstate'
       backendAzureRmKey: 'terraform.tfstate'
 
+  # Terraform Validate
   - task: TerraformTaskV4@4
     displayName: 'Terraform Validate'
     inputs:
@@ -37,6 +46,7 @@ jobs:
       command: 'validate'
       workingDirectory: '$(terraformWorkingDirectory)'
 
+  # Terraform Plan
   - task: TerraformTaskV4@4
     displayName: 'Terraform Plan'
     inputs:
@@ -45,11 +55,12 @@ jobs:
       workingDirectory: '$(terraformWorkingDirectory)'
       environmentServiceNameAzureRM: 'Azure-Terraform-SC'
 
+  # Terraform Apply
   - task: TerraformTaskV4@4
     displayName: 'Terraform Apply'
     inputs:
       provider: 'azurerm'
       command: 'apply'
       workingDirectory: '$(terraformWorkingDirectory)'
-      environmentServiceNameAzureRM: 'Azure-Terraform-SC'
       commandOptions: '-auto-approve'
+      environmentServiceNameAzureRM: 'Azure-Terraform-SC'
