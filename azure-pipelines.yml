@@ -15,6 +15,12 @@ steps:
 - checkout: self
   displayName: 'Checkout GitHub Repository'
 
+# Install Terraform
+- task: TerraformInstaller@1
+  displayName: 'Install Terraform'
+  inputs:
+    terraformVersion: 'latest'
+
 
 # Terraform Init
 - task: TerraformTaskV4@4
