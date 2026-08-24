@@ -1,0 +1,60 @@
+trigger:
+  branches:
+    include:
+      - feature/terraform-pipeline
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  terraformWorkingDirectory: '$(System.DefaultWorkingDirectory)/environment'
+
+steps:
+
+# Checkout code from GitHub
+- checkout: self
+  displayName: 'Checkout GitHub Repository'
+
+
+# Terraform Init
+- task: TerraformTaskV4@4
+  displayName: 'Terraform Init'
+  inputs:
+    provider: 'azurerm'
+    command: 'init'
+    workingDirectory: '$(terraformWorkingDirectory)'
+    backendServiceArm: 'Azure-Terraform-SC'
+    backendAzureRmResourceGroupName: 'novaltech-rg'
+    backendAzureRmStorageAccountName: 'novaltechterraformst01'
+    backendAzureRmContainerName: 'tfstate'
+    backendAzureRmKey: 'terraform.tfstate'
+
+
+# Terraform Validate
+- task: TerraformTaskV4@4
+  displayName: 'Terraform Validate'
+  inputs:
+    provider: 'azurerm'
+    command: 'validate'
+    workingDirectory: '$(terraformWorkingDirectory)'
+
+
+# Terraform Plan
+- task: TerraformTaskV4@4
+  displayName: 'Terraform Plan'
+  inputs:
+    provider: 'azurerm'
+    command: 'plan'
+    workingDirectory: '$(terraformWorkingDirectory)'
+    environmentServiceNameAzureRM: 'Azure-Terraform-SC'
+
+
+# Terraform Apply
+- task: TerraformTaskV4@4
+  displayName: 'Terraform Apply'
+  inputs:
+    provider: 'azurerm'
+    command: 'apply'
+    workingDirectory: '$(terraformWorkingDirectory)'
+    environmentServiceNameAzureRM: 'Azure-Terraform-SC'
+    commandOptions: '-auto-approve'
