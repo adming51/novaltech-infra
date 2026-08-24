@@ -34,7 +34,7 @@ jobs:
       workingDirectory: '$(terraformWorkingDirectory)'
       backendServiceArm: 'Azure-Terraform-SC'
       backendAzureRmResourceGroupName: 'novaltech-rg'
-      backendAzureRmStorageAccountName: 'novaltterraformst01'
+      backendAzureRmStorageAccountName: 'novaltechterraformst01'
       backendAzureRmContainerName: 'tfstate'
       backendAzureRmKey: 'terraform.tfstate'
 
