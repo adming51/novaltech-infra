@@ -4,7 +4,7 @@ trigger:
       - feature/terraform-pipeline
 
 pool:
-  vmImage: 'ubuntu-latest'
+  vmImage: 'Novaltech-Pool'
 
 variables:
   terraformWorkingDirectory: '$(System.DefaultWorkingDirectory)/environment'
